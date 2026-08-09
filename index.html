@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Favorite Person</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Great+Vibes&family=Caveat:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading-screen">
+  <div class="loader-heart"></div>
+  <div class="loader-text">memuat kejutan untukmu...</div>
+</div>
+
+<!-- CURSOR GLOW -->
+<div id="cursor-glow"></div>
+
+<!-- FLOATING HEARTS (global ambience) -->
+<div class="floating-hearts" id="floating-hearts"></div>
+
+<!-- BALON AMBIENCE GLOBAL -->
+<div class="floating-balloons" id="floating-balloons"></div>
+
+<!-- BUNTING / UMBUL-UMBUL DI ATAS -->
+<div class="bunting" id="bunting" aria-hidden="true">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+    <path id="bunting-string" d="M0,10 Q300,72 600,26 T1200,10" fill="none"
+          stroke="rgba(201,162,75,.55)" stroke-width="2"/>
+    <g id="bunting-flags"></g>
+  </svg>
+</div>
+
+<!-- MUSIC -->
+<audio id="bg-music" loop></audio>
+<button id="mute-btn" aria-label="mute/unmute musik">🔊</button>
+
+<!-- TOAST (popup usil / notifikasi) -->
+<div class="popup-toast" id="popup-toast"></div>
+
+<!-- PAGER NAV DOCK -->
+<div id="nav-dock">
+  <button id="nav-prev" class="nav-arrow" aria-label="halaman sebelumnya">←</button>
+  <div id="nav-progress">1 dari 12</div>
+  <button id="nav-next" class="nav-arrow" aria-label="halaman berikutnya">→</button>
+</div>
+
+<main id="pager">
+
+  <!-- ============================================================ -->
+  <!-- PAGE 1 — WELCOME -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-welcome" data-hide-nav="true">
+    <canvas class="bg-canvas" id="stars-canvas"></canvas>
+    <button class="star-secret" id="secret-star" style="top:18%;left:74%;" aria-label="bintang rahasia">★</button>
+    <div class="content">
+      <div class="eyebrow" id="welcome-date"></div>
+      <h1 id="welcome-greeting"></h1>
+      <div id="typed-lines" style="margin-top:22px;"></div>
+      <button class="btn" id="start-journey-btn" style="margin-top:38px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 2 — SURPRISE -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-surprise" data-hide-nav="true">
+    <canvas class="bg-canvas" id="confetti-canvas"></canvas>
+    <div id="balloon-layer" style="position:absolute;inset:0;pointer-events:none;"></div>
+    <div class="content" id="surprise-content" style="opacity:0;">
+      <h2 class="surprise-title">🎉 HAPPY BIRTHDAY 🎉</h2>
+      <div class="surprise-name" id="surprise-name"></div>
+      <div class="divider-gold"></div>
+      <p class="surprise-sub" id="surprise-line1" style="opacity:0;"></p>
+      <p class="surprise-sub" id="surprise-line2" style="opacity:0;"></p>
+      <button class="btn" id="to-gallery-btn" style="margin-top:30px;opacity:0;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 3 — GALERI KENANGAN -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-gallery">
+    <div class="content" style="max-width:1060px;">
+      <div class="eyebrow" id="gallery-eyebrow"></div>
+      <h2 class="page-title" id="gallery-title"></h2>
+
+      <div class="gal-tabs" role="tablist">
+        <button class="gal-tab active" id="tab-photo" role="tab" aria-selected="true"></button>
+        <button class="gal-tab" id="tab-video" role="tab" aria-selected="false"></button>
+      </div>
+      <p class="gal-hint" id="gallery-hint"></p>
+
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-grid video-grid" id="video-grid" hidden></div>
+
+      <button class="btn page-next-btn" style="margin-top:36px;"></button>
+    </div>
+  </section>
+
+  <div id="photo-lightbox">
+    <span class="lb-close" id="lb-close">✕</span>
+    <img id="lb-img" src="" alt="">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+
+  <div id="video-lightbox">
+    <span class="lb-close" id="vlb-close">✕</span>
+    <video id="vlb-video" controls playsinline preload="metadata"></video>
+    <p class="lb-cap" id="vlb-cap"></p>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 4 — ALASAN AKU SAYANG KAMU -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-reasons">
+    <div class="content" style="max-width:1000px;">
+      <div class="eyebrow">alasan aku sayang kamu</div>
+      <h2 class="page-title">20 Hal Kecil (dan Besar)</h2>
+      <div class="reason-track-wrap">
+        <div class="reason-track" id="reason-track"></div>
+      </div>
+      <div class="reason-controls">
+        <button class="arrow-btn" id="reason-prev">←</button>
+        <button class="arrow-btn" id="reason-next">→</button>
+      </div>
+      <button class="btn page-next-btn" style="margin-top:36px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 5 — MEMORIES TIMELINE -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-timeline">
+    <div class="content">
+      <div class="eyebrow">memories timeline</div>
+      <h2 class="page-title">Perjalanan Kita</h2>
+      <div class="timeline" id="timeline"></div>
+      <button class="btn page-next-btn" style="margin-top:10px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 6 — SURAT DIGITAL -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-letter">
+    <div class="content">
+      <div class="eyebrow">sebuah surat</div>
+      <div class="letter-paper glass">
+        <div class="letter-text" id="letter-text"></div>
+      </div>
+      <button class="btn page-next-btn" style="margin-top:30px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 7 — WISHES -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-wishes">
+    <canvas class="bg-canvas" id="clouds-canvas"></canvas>
+    <div class="content">
+      <div class="eyebrow">harapan kecilku</div>
+      <h2 class="page-title">Doa yang Aku Titipkan</h2>
+      <div class="wishes-list" id="wishes-list"></div>
+      <button class="btn page-next-btn" style="margin-top:30px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 8 — INTERACTIVE -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-interactive">
+    <div class="content">
+      <div class="eyebrow">satu pertanyaan</div>
+      <h2 class="page-title" id="interactive-question" style="font-size:clamp(1.6rem,4vw,2.2rem);"></h2>
+      <div class="option-grid" id="interactive-options"></div>
+      <div class="reply-line" id="interactive-reply"></div>
+
+      <div class="divider-gold" style="margin-top:50px;"></div>
+      <div class="eyebrow">mini quiz</div>
+      <h3 id="quiz-question" style="font-size:1.3rem;font-family:var(--font-display);"></h3>
+      <input type="text" id="quiz-input" placeholder="" style="margin-top:14px;padding:12px 20px;border-radius:999px;border:1px solid var(--border-glass);background:var(--white-glass);font-family:var(--font-body);width:min(320px,80vw);text-align:center;">
+      <div>
+        <button class="btn" id="quiz-submit" style="margin-top:16px;padding:12px 30px;">Cek Jawaban</button>
+      </div>
+      <div class="reply-line" id="quiz-reply"></div>
+
+      <div class="heart-tap-wrap">
+        <div class="eyebrow">tepuk hati</div>
+        <span id="heart-tap">❤️</span>
+        <div class="heart-tap-count">Love Power: <span id="heart-tap-count">0</span></div>
+      </div>
+
+      <button class="btn page-next-btn" style="margin-top:40px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 9 — LOVE METER -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-lovemeter">
+    <div class="content">
+      <div class="eyebrow">love meter</div>
+      <h2 class="page-title" style="font-size:clamp(1.6rem,4vw,2.2rem);">Menghitung Rasa Sayang...</h2>
+      <div class="meter-bar"><div class="meter-fill" id="meter-fill"></div></div>
+      <div id="meter-status" style="color:var(--ink-soft);font-size:14px;">Loading...</div>
+      <div class="meter-result" id="meter-result" style="display:none;"></div>
+      <div class="meter-error" id="meter-error" style="display:none;"></div>
+      <button class="btn page-next-btn" style="margin-top:36px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 10 — FUN MODE -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-fun">
+    <div class="content" style="max-width:900px;">
+      <div class="eyebrow">sedikit iseng</div>
+      <h2 class="page-title">Sebelum Lanjut, Main Dulu Yuk</h2>
+
+      <div style="margin-top:30px;">
+        <div class="eyebrow">klik terus</div>
+        <button class="btn" id="sayang-btn">Klik terus</button>
+        <div class="click-counter-wrap">
+          <div id="sayang-counter-display">Aku sayang kamu x0</div>
+        </div>
+      </div>
+
+      <div style="margin-top:50px;">
+        <div class="eyebrow">tangkap hati</div>
+        <button class="btn" id="catch-start-btn" style="margin-bottom:14px;">Mulai Tangkap Hati</button>
+        <div class="catch-game glass" id="catch-game"></div>
+        <div id="catch-score" style="margin-top:10px;font-family:var(--font-display);font-size:1.2rem;color:var(--pink-deep);"></div>
+      </div>
+
+      <div style="margin-top:50px;">
+        <div class="eyebrow">pecahkan balon</div>
+        <div class="balloon-field" id="balloon-field"></div>
+      </div>
+
+      <div style="margin-top:50px;">
+        <div class="eyebrow">buka bungkusan</div>
+        <div class="gift-box" id="gift-box">🎁</div>
+        <div id="gift-message" style="margin-top:10px;font-family:var(--font-display);color:var(--pink-deep);min-height:1.4em;"></div>
+      </div>
+
+      <div style="margin-top:50px;">
+        <div class="eyebrow">mood detector</div>
+        <p>Sekarang lagi senyum nggak?</p>
+        <div class="mood-face-btns">
+          <button class="btn" id="mood-yes">😊 Iya</button>
+          <button class="btn" id="mood-no">😐 Enggak</button>
+        </div>
+      </div>
+
+      <div style="margin-top:50px;">
+        <div class="eyebrow">love detector</div>
+        <p>Taruh kursor di atas hati selama 5 detik.</p>
+        <div class="love-detector-zone" id="love-detector">❤️</div>
+        <div class="ld-progress" id="ld-progress"></div>
+      </div>
+
+      <div style="margin-top:50px;position:relative;min-height:80px;">
+        <div class="eyebrow">tombol kabur</div>
+        <p>Coba tekan tombol ini kalau bisa.</p>
+        <button class="btn" id="escape-btn" style="position:relative;">Aku Jelek</button>
+      </div>
+
+      <button class="btn page-next-btn" style="margin-top:50px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 11 — FIREWORK -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-firework">
+    <canvas class="bg-canvas" id="firework-canvas"></canvas>
+    <div class="content">
+      <h2 id="firework-line1" style="font-size:clamp(2rem,6vw,3.4rem);"></h2>
+      <div class="surprise-name" id="firework-name" style="margin-top:6px;"></div>
+      <p id="firework-line2" style="margin-top:16px;font-family:var(--font-display);font-size:1.2rem;color:#F0DDE6;"></p>
+      <button class="btn page-next-btn" style="margin-top:34px;"></button>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 12 — FINAL -->
+  <!-- ============================================================ -->
+  <section class="page" id="page-final" data-hide-nav="true">
+    <div class="content" style="max-width:760px;">
+
+      <!-- TAHAP 1 — buka hadiah -->
+      <div id="final-intro">
+        <div class="eyebrow">yang terakhir</div>
+        <button class="btn" id="final-open-btn"></button>
+      </div>
+
+      <!-- TAHAP 2 — kalimat penutup -->
+      <div id="final-lines" style="display:none;"></div>
+      <button class="btn" id="love-you-btn" style="display:none;margin-top:30px;"></button>
+
+      <!-- TAHAP 3 — KUE ULANG TAHUN -->
+      <div id="cake-stage" hidden>
+        <div class="eyebrow" id="cake-eyebrow"></div>
+        <h2 class="cake-title" id="cake-title"></h2>
+
+        <div class="cake-scene" id="cake-scene">
+          <div class="cake-glow" id="cake-glow"></div>
+          <div class="cake" id="cake">
+            <div class="candle-row" id="candle-row"></div>
+            <div class="cake-tier cake-tier-top">
+              <div class="frosting"></div>
+              <div class="sprinkles"></div>
+            </div>
+            <div class="cake-tier cake-tier-bottom">
+              <div class="frosting"></div>
+              <div class="sprinkles"></div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <p class="cake-hint" id="cake-hint"></p>
+        <div class="cake-actions">
+          <button class="btn" id="blow-btn"></button>
+          <button class="btn btn-ghost" id="mic-btn"></button>
+        </div>
+      </div>
+
+      <!-- TAHAP 4 — setelah lilin ditiup -->
+      <div id="cake-after" hidden>
+        <div class="eyebrow" id="after-eyebrow">10 agustus 2026</div>
+        <h2 class="after-title" id="after-title"></h2>
+        <div class="surprise-name" id="after-name"></div>
+        <p class="after-sub" id="after-sub"></p>
+
+        <div class="polaroid" id="final-polaroid">
+          <img id="final-photo" src="" alt="">
+          <div class="polaroid-cap" id="final-photo-cap"></div>
+        </div>
+
+        <div id="final-closing"></div>
+
+        <div class="final-actions">
+          <button class="btn" id="replay-btn"></button>
+          <button class="btn btn-ghost" id="back-gallery-btn"></button>
+          <button class="btn btn-ghost" id="ask-hug-btn"></button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- USIL NOTE (fun mode #4) -->
+<div id="usil-note" class="glass" style="position:fixed;bottom:26px;right:26px;padding:14px 20px;cursor:pointer;z-index:2500;font-size:14px;max-width:200px;">
+  Klik jangan ya.
+</div>
+
+<!-- ENDING HUG MODAL (fun mode #20) -->
+<div id="hug-modal" style="position:fixed;inset:0;background:rgba(20,10,16,.55);z-index:7000;display:none;align-items:center;justify-content:center;">
+  <div class="glass" style="padding:40px 34px;text-align:center;max-width:340px;background:var(--white-glass-strong);">
+    <p style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:18px;">Dapet peluk virtual nggak?</p>
+    <button class="btn" id="hug-yes-btn">🤗 Iya</button>
+  </div>
+</div>
+<div id="hug-overlay" style="position:fixed;inset:0;pointer-events:none;z-index:6500;overflow:hidden;"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.2/confetti.browser.min.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
